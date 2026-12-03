@@ -3550,8 +3550,8 @@ void main() {
       );
       await tester.tap(find.text('Settings'));
       await tester.pumpAndSettle();
-      // Out of the way: in the Advanced settings, not with TUN mode's.
-      expect(find.text('TUN settings'), findsNothing);
+      // The TUN section stays available while its service is installed; removal remains under Advanced.
+      expect(find.text('TUN settings'), findsOneWidget);
       await tester.tap(find.text('Advanced'));
       await tester.pumpAndSettle();
       expect(find.text('Remove the TUN service'), findsOneWidget);
